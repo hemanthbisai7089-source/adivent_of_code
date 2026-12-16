@@ -120,10 +120,6 @@ const getStepCounts = (circuit1, circuit2Points) => {
   return stepsForIntersections.slice(1);
 };
 
-const getDistance = (point) => Math.abs(point.x) + Math.abs(point.y);
-
-const getNearestPoint = (points) => Math.min(...points.map(getDistance));
-
 const inp1 = `R75,D30,R83,U83,L12,D49,R71,U7,L72`.split(",");
 const inp2 = `U62,R66,U55,R34,D71,R55,D58,R83`.split(",");
 
@@ -136,6 +132,6 @@ const getMinSteps = (inp1, inp2) => {
   return minStepCount;
 };
 
-console.log(getMinSteps(inp1, inp2));
+console.log(getMinSteps(data1, data2));
 
 // console.log(getIntersectionPoints(circuit1, circuit2Points));

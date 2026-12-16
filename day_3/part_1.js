@@ -1,7 +1,5 @@
 const { data1, data2 } = require("./data");
 
-// const input = ["U5", "R5", "L10", "D10"];
-
 const getVectors = (input) =>
   input.map((ele) => {
     const [direction, ...steps] = ele.split("");
@@ -12,14 +10,17 @@ const goUp = (points, steps) => {
   const lastPoint = points.at(-1);
   return { x: lastPoint.x, y: lastPoint.y + steps };
 };
+
 const goDown = (points, steps) => {
   const lastPoint = points.at(-1);
   return { x: lastPoint.x, y: lastPoint.y - steps };
 };
+
 const goLeft = (points, steps) => {
   const lastPoint = points.at(-1);
   return { x: lastPoint.x - steps, y: lastPoint.y };
 };
+
 const goRight = (points, steps) => {
   const lastPoint = points.at(-1);
   return { x: lastPoint.x + steps, y: lastPoint.y };
@@ -111,16 +112,13 @@ const getIntersectionPoints = (circuit1, circuit2Points) => {
 
 const getDistance = (point) => Math.abs(point.x) + Math.abs(point.y);
 
-const getNearestPoint = (points) => Math.min(...points.map(getDistance));
+const getNearestIntersectionPoint = (inp1, inp2) => {
+  const circuit1 = convertIntoPoints(inp1);
+  const circuit2Points = generateAllPoints(convertIntoPoints(inp2));
+  const intersectionPoints = getIntersectionPoints(circuit1, circuit2Points);
+  const distances = intersectionPoints.map(getDistance);
 
-// const inp1 = `R75,D30,R83,U83,L12,D49,R71,U7,L72`.split(",");
-// const inp2 = `U62,R66,U55,R34,D71,R55,D58,R83`.split(",");
+  return Math.min(...distances);
+};
 
-const circuit1 = convertIntoPoints(data1);
-const circuit2Points = generateAllPoints(convertIntoPoints(data2));
-
-const intersectionPoints = getIntersectionPoints(circuit1, circuit2Points);
-
-console.log(getNearestPoint(intersectionPoints));
-
-// console.log(getIntersectionPoints(circuit1, circuit2Points));
+console.log(getNearestIntersectionPoint(data1, data2));
