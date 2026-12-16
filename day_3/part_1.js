@@ -1,4 +1,4 @@
-const { data } = require("./data");
+const { data, data2 } = require("./data");
 
 const input = ["U5", "R5", "L10", "D10"];
 
@@ -25,7 +25,50 @@ const goRight = (points, steps) => {
   return { x: lastPoint.x + steps, y: lastPoint.y };
 };
 
-const convertIntoPoints = (vectors) => {
+const increaseBy1 = (number) => number + 1;
+const decreaseBy1 = (number) => number - 1;
+
+const increaseX = (firstPoint, secondPoint) => {
+  const newPoints = [firstPoint];
+
+  let i = 0;
+  modify = secondPoint.x - firstPoint.x < 0 ? decreaseBy1 : increaseBy1;
+  while (newPoints.at(-1).x !== secondPoint.x) {
+    newPoints.push({ x: firstPoint.x + i, y: firstPoint.y });
+    i = modify(i);
+  }
+
+  return newPoints.slice(2);
+};
+
+const increaseY = (firstPoint, secondPoint) => {
+  const newPoints = [firstPoint];
+
+  let i = 0;
+  modify = secondPoint.y - firstPoint.y < 0 ? decreaseBy1 : increaseBy1;
+  while (newPoints.at(-1).y !== secondPoint.y) {
+    newPoints.push({ x: firstPoint.x, y: firstPoint.y + i });
+    i = modify(i);
+  }
+
+  return newPoints.slice(2);
+};
+
+const generateAllPoints = (points) => {
+  const allPoints = [{ x: 0, y: 0 }];
+  for (let index = 0; index < points.length - 1; index++) {
+    if (points[index].x - points[index + 1].x === 0) {
+      allPoints.push(increaseY(points[index], points[index + 1]));
+    } else if (points[index].y - points[index + 1].y === 0) {
+      allPoints.push(increaseX(points[index], points[index + 1]));
+    }
+  }
+
+  return allPoints.flat(1);
+};
+
+const convertIntoPoints = (input) => {
+  const vectors = getVectors(input);
   const points = [{ x: 0, y: 0 }];
   const directions = {
     U: goUp,
@@ -37,7 +80,49 @@ const convertIntoPoints = (vectors) => {
   for (const vector of vectors) {
     points.push(directions[vector.direction](points, vector.steps));
   }
+
   return points;
 };
 
-convertIntoPoints(getVectors(data));
+const isInside = (point1, branch) => {
+  return (
+    (point1.x >= branch[0].x &&
+      point1.x <= branch[1].x &&
+      point1.y >= branch[0].y &&
+      point1.y <= branch[1].y) ||
+    (point1.x <= branch[0].x &&
+      point1.x >= branch[1].x &&
+      point1.y <= branch[0].y &&
+      point1.y >= branch[1].y)
+  );
+};
+
+const getIntersectionPoints = (circuit1, circuit2Points) => {
+  const intersectionPoints = [];
+  for (let index = 0; index < circuit1.length - 1; index++) {
+    const branch = [circuit1[index], circuit1[index + 1]];
+    for (const point of circuit2Points) {
+      if (isInside(point, branch)) intersectionPoints.push(point);
+    }
+  }
+
+  return intersectionPoints.slice(1);
+};
+
+const getSmallestIntersectionPoint = (points) => {
+
+  const
+
+}
+
+const inp1 = `R75,D30,R83,U83,L12,D49,R71,U7,L72`.split(",");
+const inp2 = `U62,R66,U55,R34,D71,R55,D58,R83`.split(",");
+
+const circuit1 = convertIntoPoints(data);
+const circuit2Points = generateAllPoints(convertIntoPoints(data2));
+
+const intersectionPoints = getIntersectionPoints(circuit1, circuit2Points);
+
+console.log(intersectionPoints);
+
+// console.log(getIntersectionPoints(circuit1, circuit2Points));

@@ -300,6 +300,8 @@ const data = [
   "R934",
   "D266",
   "R416",
+];
+const data2 = [
   "L998",
   "U258",
   "R975",
@@ -603,4 +605,4 @@ const data = [
   "L987",
 ];
 
-module.exports = { data };
+module.exports = { data, data2 };
