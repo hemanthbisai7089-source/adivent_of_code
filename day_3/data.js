@@ -1,4 +1,4 @@
-const data = [
+const data1 = [
   "R1002",
   "D715",
   "R356",
@@ -605,4 +605,4 @@ const data2 = [
   "L987",
 ];
 
-module.exports = { data, data2 };
+module.exports = { data1, data2 };
